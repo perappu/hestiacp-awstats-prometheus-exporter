@@ -18,7 +18,7 @@ def get_filepaths():
 
     filepaths = []
 
-    for root, user, files in users:
+    for user in users:
         domains = next(os.walk(Path("/home" + user + "web")))[1]
 
         for domain in domains:
