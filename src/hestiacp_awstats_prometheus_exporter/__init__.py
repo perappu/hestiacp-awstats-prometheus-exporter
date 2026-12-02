@@ -19,7 +19,7 @@ def get_filepaths():
     filepaths = []
 
     for user in users:
-        domains = next(os.walk(Path("/home" + user + "web")))[1]
+        domains = next(os.walk(Path("/home/" + user + "/web")))[1]
 
         for domain in domains:
             stats_folder = Path("/home/" + user + "/web/" + domain + "/stats/")
