@@ -14,18 +14,18 @@ def get_filepaths():
     today = datetime.now().strftime("%m%Y")
     file_patten = re.compile(r"(.+" + today + ".+.txt)")
 
-    users = next(os.walk("/home/"))[1]
+    users = os.walk("/home/")[1]
 
     filepaths = []
 
-    for user in users:
+    for root, user, files in users:
         domains = next(os.walk(Path("/home" + user + "web")))[1]
 
         for domain in domains:
-            filepath = Path("/home" + user + "web" + domain + "stats")
-
-            for file in filepath.glob(file_patten):
-                filepaths.append()
+            stats_folder = Path("/home/" + user + "/web/" + domain + "/stats/")
+            for stats_file in folder.iterdir():
+                if stats_file.is_file() and pattern.search(stats_file.name):
+                    filepaths.append("/home/" + user + "/web/" + domain + "/stats/" + stats_file.name)
 
     print(filepaths)
 
