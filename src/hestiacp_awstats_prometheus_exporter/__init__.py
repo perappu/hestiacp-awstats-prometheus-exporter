@@ -19,14 +19,14 @@ def get_filepaths():
     filepaths = []
 
     for user in users:
-        domains = next(os.walk(Path("/home/" + user + "/web")))[1]
+        if "+" not in user:
+            domains = next(os.walk(Path("/home/" + user + "/web")))[1]
 
-        for domain in domains:
-            if "+" not in domain:
-                stats_folder = Path("/home/" + user + "/web/" + domain + "/stats/")
-                for stats_file in stats_folder.iterdir():
-                    if stats_file.is_file() and file_patten.search(stats_file.name):
-                        filepaths.append("/home/" + user + "/web/" + domain + "/stats/" + stats_file.name)
+            for domain in domains:
+                    stats_folder = Path("/home/" + user + "/web/" + domain + "/stats/")
+                    for stats_file in stats_folder.iterdir():
+                        if stats_file.is_file() and file_patten.search(stats_file.name):
+                            filepaths.append("/home/" + user + "/web/" + domain + "/stats/" + stats_file.name)
 
     print(filepaths)
 
