@@ -23,7 +23,7 @@ def get_filepaths():
 
         for domain in domains:
             stats_folder = Path("/home/" + user + "/web/" + domain + "/stats/")
-            for stats_file in folder.iterdir():
+            for stats_file in stats_folder.iterdir():
                 if stats_file.is_file() and pattern.search(stats_file.name):
                     filepaths.append("/home/" + user + "/web/" + domain + "/stats/" + stats_file.name)
 
