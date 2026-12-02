@@ -14,7 +14,7 @@ def get_filepaths():
     today = datetime.now().strftime("%m%Y")
     file_patten = re.compile(r"(.+" + today + ".+.txt)")
 
-    users = os.walk("/home/")[1]
+    users = next(os.walk("/home/"))[1]
 
     filepaths = []
 
