@@ -1,7 +1,10 @@
 from prometheus_client import start_http_server, Gauge
 import random
 import time
-import datetime
+import os
+import re
+from pathlib import Path
+from datetime import datetime
 
 # Create a metric to track time spent and requests made.
 #REQUEST_TIME = Summary('request_processing_seconds', 'Time spent processing request')
@@ -16,10 +19,10 @@ def get_filepaths():
     filepaths = []
 
     for user in users:
-        domains = next(os.walk(Path("/home" / user / "web")))[1]
+        domains = next(os.walk(Path("/home" + user + "web")))[1]
 
         for domain in domains:
-            filepath = Path("/home" / user / "web" / domain / "stats")
+            filepath = Path("/home" + user + "web" + domain + "stats")
 
             for file in filepath.glob(file_patten):
                 filepaths.append()
